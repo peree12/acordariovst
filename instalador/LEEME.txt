@@ -1,0 +1,23 @@
+﻿Acordario 1.5, hecho por foco.andrés (focoandres.cl)
+
+Instalar o actualizar
+Cierra tu DAW, abre "Acordario-1.5-instalar.exe" y sigue los pasos. Si ya tenías Acordario, lo reemplaza y tus canciones se quedan.
+Windows puede mostrar "Windows protegió su PC" porque el programa no está firmado: toca "Más información" y "Ejecutar de todas formas".
+Desde esta versión el programa avisa solo cuando sale otra. También está en Ayuda (?), "Buscar actualización".
+
+El plugin
+Acordario: la app completa dentro de tu DAW. Al dar play en el DAW suena tu progresión a su tempo.
+Acordario Ligero: el plugin de la 1.0. Abre proyectos viejos y gasta menos.
+Quedan en C:\Program Files\Common Files\VST3. Abre tu DAW, busca plugins nuevos ("rescan") y cárgalos como instrumento.
+Son VST3 de 64 bits. No sirven en Pro Tools (usa AAX) ni en DAW de 32 bits.
+Con un teclado MIDI: las teclas blancas bajo el Do central tocan los acordes de tu progresión, y desde el Do central hacia arriba suena la melodía en tu escala.
+Si la ventana sale vacía, falta WebView2 de Microsoft (gratis): https://developer.microsoft.com/microsoft-edge/webview2/
+Las sugerencias con IA solo funcionan en la versión web dentro de Claude.
+
+Créditos
+Piano: Salamander Grand Piano, de Alexander Holm, licencia CC BY 3.0. Recortado y normalizado.
+Guitarras y bajo: tonejs-instruments, de Nicholaus Brosowsky, licencia CC BY 3.0. Recortados y normalizados.
+https://creativecommons.org/licenses/by/3.0/
+Letras: Familjen Grotesk y Figtree, licencia SIL Open Font License 1.1 (openfontlicense.org).
+El plugin usa DPF, de Filipe Coelho y otros, licencia ISC, y CHOC, de Tracktion, licencia ISC. Ver LICENCIA-DPF.txt.
+El programa usa Electron, licencia MIT.
