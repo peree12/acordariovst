@@ -1,0 +1,144 @@
+--- a/distrho/DistrhoUI.hpp
++++ b/distrho/DistrhoUI.hpp
+@@ -237,6 +237,13 @@
+     virtual void stateChanged(const char* key, const char* value);
+ #endif
+ 
++#if DISTRHO_UI_USE_WEB_VIEW
++    /* Acordario: mensajes propios entre la pagina y el plugin ("host ...") */
++    virtual void webMessage(char* msg) { (void)msg; }
++    void evalJS(const char* js);
++    bool webReady() const noexcept;
++#endif
++
+    /* --------------------------------------------------------------------------------------------------------
+     * DSP/Plugin Callbacks (optional) */
+ 
+--- a/distrho/extra/WebViewWin32.hpp
++++ b/distrho/extra/WebViewWin32.hpp
+@@ -64,7 +64,7 @@
+ {
+     WebView::Options wopts;
+     wopts.acceptsFirstMouseClick = true;
+-    wopts.enableDebugMode = true;
++    wopts.enableDebugMode = false;
+ 
+     std::unique_ptr<WebView> webview = std::make_unique<WebView>(wopts);
+     DISTRHO_SAFE_ASSERT_RETURN(webview->loadedOK(), nullptr);
+--- a/distrho/extra/choc/choc_WebView.h
++++ b/distrho/extra/choc/choc_WebView.h
+@@ -858,14 +858,15 @@
+         if (lastSlash != std::wstring::npos)
+             currentExeName = currentExeName.substr (lastSlash + 1);
+ 
+-        if (SHGetFolderPathW (nullptr, CSIDL_APPDATA, nullptr, 0, dataPath) == S_OK)
++        if (SHGetFolderPathW (nullptr, CSIDL_LOCAL_APPDATA, nullptr, 0, dataPath) == S_OK)
+         {
+             auto path = std::wstring (dataPath);
+ 
+             if (! path.empty() && path.back() != L'\\')
+                 path += L"\\";
+ 
+-            return path + currentExeName;
++            CreateDirectoryW ((path + L"Acordario").c_str(), nullptr); // Acordario: carpeta propia, para no chocar con el navegador del DAW
++            return path + L"Acordario\\" + currentExeName;
+         }
+ 
+         return {};
+--- a/distrho/src/DistrhoUI.cpp
++++ b/distrho/src/DistrhoUI.cpp
+@@ -78,6 +78,8 @@
+ # undef Window
+ #endif
+ 
++#include <cctype>
++#include <string>
+ #include "src/TopLevelWidgetPrivateData.hpp"
+ #include "src/WindowPrivateData.hpp"
+ #include "DistrhoUIPrivateData.hpp"
+@@ -204,12 +206,27 @@
+             path += "/resources";
+         }
+ 
++       #ifdef DISTRHO_OS_WINDOWS
++        {
++            // C:\\Program Files\\... -> /C:/Program%20Files/...
++            static const char* const hex = "0123456789ABCDEF";
++            std::string u("/");
++            for (const char* c = path.buffer(); *c != 0; ++c)
++            {
++                const unsigned char b = (unsigned char)*c;
++                if (b == '\\') u += '/';
++                else if (std::isalnum(b) || std::strchr("/:._-~", b) != nullptr) u += (char)b;
++                else { u += '%'; u += hex[b >> 4]; u += hex[b & 15]; }
++            }
++            path = u.c_str();
++        }
++       #else
+         path.urlEncode();
+-
+-        // TODO convert win32 paths to web
++       #endif
++        uiData->self = ui;
+ 
+         WebViewOptions opts;
+-        opts.initialJS = ""
++        opts.initialJS = "window.__vst = 1;"
+ "editParameter = function(index, started){ postMessage('editparam ' + index + ' ' + (started ? '1' : '0')) };"
+ "setParameterValue = function(index, value){ postMessage('setparam ' + index + ' ' + value) };"
+ #if DISTRHO_PLUGIN_WANT_STATE
+@@ -315,6 +332,13 @@
+     }
+    #endif
+ 
++    if (std::strncmp(msg, "host ", 5) == 0)
++    {
++        if (uiData->self != nullptr)
++            uiData->self->webMessage(msg + 5);
++        return;
++    }
++
+     d_stderr("UI received unknown message '%s'", msg);
+ }
+ #endif
+@@ -360,6 +384,11 @@
+    #endif
+ }
+ 
++#if DISTRHO_UI_USE_WEB_VIEW
++void UI::evalJS(const char* const js) { if (uiData->webview != nullptr) webViewEvaluateJS(uiData->webview, js); }
++bool UI::webReady() const noexcept { return uiData->webview != nullptr; }
++#endif
++
+ /* ------------------------------------------------------------------------------------------------------------
+  * Host state */
+ 
+@@ -578,6 +607,10 @@
+ void UI::onResize(const ResizeEvent& ev)
+ {
+     UIWidget::onResize(ev);
++   #if DISTRHO_UI_USE_WEB_VIEW
++    if (uiData->webview != nullptr)
++        webViewResize(uiData->webview, ev.size.getWidth(), ev.size.getHeight(), uiData->scaleFactor);
++   #endif
+ 
+    #if ! DISTRHO_UI_USES_SIZE_REQUEST
+     if (uiData->initializing)
+--- a/distrho/src/DistrhoUIPrivateData.hpp
++++ b/distrho/src/DistrhoUIPrivateData.hpp
+@@ -262,6 +262,7 @@
+     ScopedPointer<PluginWindow> window;
+    #if DISTRHO_UI_USE_WEB_VIEW
+     WebViewHandle webview;
++    UI* self;
+    #endif
+ 
+     // DSP
+@@ -297,6 +298,7 @@
+           window(nullptr),
+          #if DISTRHO_UI_USE_WEB_VIEW
+           webview(nullptr),
++          self(nullptr),
+          #endif
+           sampleRate(0),
+           parameterOffset(0),
