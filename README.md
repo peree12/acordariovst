@@ -7,6 +7,8 @@ Lo hice para salir de mi propio bloqueo. La idea no es depender de la app: te da
 **[Descargar para Windows](https://github.com/peree12/acordariovst/releases/latest)**: trae el programa y el plugin VST3 para FL Studio, Ableton Live, Reaper, Cubase, Studio One y otros DAW de 64 bits.
 
 - 104 géneros con sus propios recursos de armonía. Compone algo nuevo cada vez y te dice de qué idea nace.
+- Eliges qué quieres transmitir (alegre, melancólica, soñadora y once más) y se mezcla con tu género.
+- Guardas canciones, progresiones o acordes sueltos, sin perder lo anterior.
 - Cada acorde en guitarra y piano, con muchas maneras de tocarlo.
 - Rasgueos editables, solos, letras, escalas y lecciones.
 - Los acordes salen como MIDI para arrastrar a tu DAW.
@@ -26,7 +28,7 @@ Windows puede avisar que el programa no está firmado: "Más información", "Eje
 
 ## Sacar una versión nueva
 
-1. Cambia el número en `app/actualizar.js`, `armar.sh`, `instalador/a.nsi`, `escritorio/package.json`, `plugin/DistrhoPluginInfo.h` e `instalador/LEEME.txt`, y escribe `NOVEDADES.md`.
+1. Cambia el número en `app/actualizar.js`, `armar.sh`, `plugin/Plugin.cpp`, `instalador/a.nsi`, `escritorio/package.json`, `plugin/DistrhoPluginInfo.h` e `instalador/LEEME.txt`, y escribe `NOVEDADES.md`.
 2. En la pestaña Actions, abre "Armar y publicar Acordario", toca "Run workflow" y marca la casilla de publicar.
 
 GitHub lo arma, lo prueba en Windows y publica la versión. Quien tenga el programa instalado recibe el aviso.

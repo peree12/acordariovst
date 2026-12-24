@@ -1,12 +1,9 @@
-Novedades de Acordario 1.6
+Novedades de Acordario 1.7
 
-- Mundos sonoros: cada estilo compone con sus propios recursos de armonía. "Inventar otra" siempre arma algo nuevo y te dice de qué idea nace.
-- 40 recursos explicados y sonando, repartidos entre los 104 géneros.
-- Se quitaron los títulos y acordes de canciones de otros artistas.
-- "Ahora tú": desafíos cortos en Lógica para que termines la idea por tu cuenta.
-- Escalas: 34 en total, y un buscador que te dice cuál usar sobre cada acorde.
-- Más fácil con capo: tu progresión con formas cómodas, en el mismo tono.
-- Cambia una sola nota de un acorde, o da vuelta la progresión completa con Espejo.
-- Repartir golpes: rasgueos parejos de 3 a 11 golpes.
+- Diseño nuevo, más calmado: tus acordes son lunas sobre colinas y el cielo cambia con la emoción. Una sola herramienta a la vista a la vez.
+- Emoción: un mapa de 14 emociones para decidir qué transmitir. Se mezcla con tu género o artista, te dice qué transmite lo que ya tienes y puede teñirlo sin rehacerlo.
+- Guardados: canciones, progresiones y acordes sueltos en su propia sección. Guardar ya no reemplaza lo anterior sin preguntarte.
+- Si actualizas algo guardado, puedes volver a la versión anterior.
+- Intro al abrir. Se salta con un toque y se apaga en Ayuda.
 
-Para instalar, descarga Acordario-1.6-instalar.exe. Cierra tu DAW antes.
+Para instalar, descarga Acordario-1.7-instalar.exe. Cierra tu DAW antes.

@@ -2,7 +2,7 @@
 # Arma Acordario para Windows desde Linux: programa, plugin, plugin ligero, instalador y zip.
 # Necesita: mingw-w64, nsis, ffmpeg, node, git, curl, unzip, zip
 set -euo pipefail
-cd "$(dirname "$0")"; RAIZ="$PWD"; T="${TRABAJO:-$RAIZ/_armado}"; V=1.6
+cd "$(dirname "$0")"; RAIZ="$PWD"; T="${TRABAJO:-$RAIZ/_armado}"; V=1.7
 # parte limpio, para que no queden archivos de una versión anterior
 rm -rf "$T/salida"
 DPF=4238e1c7f0351bbe488d79f0899c540543ac7583; EL=38.0.0
