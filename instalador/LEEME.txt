@@ -1,9 +1,12 @@
-﻿Acordario 1.5, hecho por foco.andrés (focoandres.cl)
+﻿Acordario 1.6, hecho por foco.andrés (focoandres.cl)
 
 Instalar o actualizar
-Cierra tu DAW, abre "Acordario-1.5-instalar.exe" y sigue los pasos. Si ya tenías Acordario, lo reemplaza y tus canciones se quedan.
+Cierra tu DAW, abre "Acordario-1.6-instalar.exe" y sigue los pasos. Si ya tenías Acordario, lo reemplaza y tus canciones se quedan.
 Windows puede mostrar "Windows protegió su PC" porque el programa no está firmado: toca "Más información" y "Ejecutar de todas formas".
 Desde esta versión el programa avisa solo cuando sale otra. También está en Ayuda (?), "Buscar actualización".
+
+Para qué es
+Acordario es una ayuda para salir del bloqueo y aprender a armar tus propias progresiones y letras. Parte con una idea, entiende por qué funciona en Lógica y cámbiala hasta que sea tuya.
 
 El plugin
 Acordario: la app completa dentro de tu DAW. Al dar play en el DAW suena tu progresión a su tempo.
@@ -21,3 +24,7 @@ https://creativecommons.org/licenses/by/3.0/
 Letras: Familjen Grotesk y Figtree, licencia SIL Open Font License 1.1 (openfontlicense.org).
 El plugin usa DPF, de Filipe Coelho y otros, licencia ISC, y CHOC, de Tracktion, licencia ISC. Ver LICENCIA-DPF.txt.
 El programa usa Electron, licencia MIT.
+Parte del catálogo de escalas viene de MusicTheory, de Cem Olcay, licencia MIT. El capo, el espejo y los golpes repartidos están inspirados en MusicTheoryJS, de Zach Moore, licencia ISC. Ver LICENCIAS.md en el repositorio.
+
+Marcas y nombres
+Los nombres de artistas pertenecen a sus dueños y aparecen solo para orientar por estilo. Ninguno patrocina ni aprueba Acordario. No se incluyen letras, melodías, grabaciones ni tablaturas de sus canciones.
