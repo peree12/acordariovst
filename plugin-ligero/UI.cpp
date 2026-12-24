@@ -22,6 +22,7 @@ class AcordarioUI : public UI {
 public:
   AcordarioUI() : UI(DISTRHO_UI_DEFAULT_WIDTH, DISTRHO_UI_DEFAULT_HEIGHT), seed((uint32_t)std::time(nullptr)) {
     const float d[kCount] = {0,0,3,6,4,0,1,1,80,0,3,5,4,0,30,100,50,20,0,-1,0,0,0}; std::memcpy(par, d, sizeof d); tint[0] = 61; tint[1] = 82; tint[2] = 130;
+    if (getContext() == nullptr) return; // sin OpenGL 2 no hay como dibujar: ventana vacia, pero el sonido sigue
     big = createFontFromMemory("big", f_familjen, sizeof f_familjen, false); txt = createFontFromMemory("txt", f_figtree, sizeof f_figtree, false);
     logo = createImageFromMemory(const_cast<uchar*>(png_logo), (uint)(png_logo_end - png_logo), 0); const double s = getScaleFactor(); setGeometryConstraints(630, 440, true); if (d_isNotEqual(s, 1.0)) setSize((uint)(900 * s), (uint)(628 * s));
   }
@@ -38,6 +39,7 @@ protected:
     char b[8]; std::snprintf(b, 8, "%d", P(p)); const bool on = kd == p; tx(cx, cy + 38, on ? b : n, 14, on || hover == KNB + p ? ink : mut, txt, ALIGN_CENTER | ALIGN_MIDDLE); add(cx - 36, cy - 30, 72, 80, KNB + p); }
   void add(float x, float y, float w, float h, int id) { if (nb < 180) bx[nb++] = {x, y, w, h, id}; }
   void onNanoDisplay() override {
+    if (getContext() == nullptr) return;
     nb = 0; const float k = K(); scale(k, k); const Color bg(27,19,64), b2(57,43,128), ink(246,242,255), mut(192,181,234), dk(22,14,54), cy(111,227,221), ln(95,80,171);
     beginPath(); rect(0, 0, 900, 900); fillColor(bg); fill();
     face(0, 0, 900, 58); face(0, 58, 900, 66);
