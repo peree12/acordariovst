@@ -1,0 +1,54 @@
+name: Armar y publicar Acordario
+on:
+  workflow_dispatch:
+    inputs:
+      publicar:
+        description: Publicar si las pruebas pasan
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  armar:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo apt-get install -y -q mingw-w64 nsis ffmpeg zip unzip
+      - run: bash armar.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: acordario
+          compression-level: 0
+          path: |
+            _armado/salida/Acordario-*-instalar.exe
+            _armado/salida/Acordario *.zip
+  probar:
+    needs: armar
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: acordario }
+      - run: ./pruebas.ps1
+        shell: pwsh
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pruebas
+          path: |
+            *.png
+            *.txt
+  publicar:
+    needs: probar
+    if: inputs.publicar
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: acordario }
+      - run: bash publicar.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
