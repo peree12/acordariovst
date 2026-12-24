@@ -1,5 +1,5 @@
 /* Versión y actualizaciones. Pregunta a GitHub por la última versión publicada; si no hay internet, no molesta. */
-const VER = '1.6', REPO = 'peree12/acordariovst', UP = { st: '', v: '', url: '', notes: '' };
+const VER = '1.7', REPO = 'peree12/acordariovst', UP = { st: '', v: '', url: '', notes: '' };
 const verN = v => String(v).replace(/^\D+/, '').split('.').map(Number), newer = (a, b) => { const x = verN(a), y = verN(b); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); return false; };
 const canUp = () => !window.claude && (window.desk || window.HOST);
 async function checkUp(man) {

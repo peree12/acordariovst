@@ -234,7 +234,7 @@ M.energy = (a, last = -1, rnd = Math.random) => {
 const genPal = p => { const b = {}; for (const x of p.p) for (const t of x.s.split(' ')) { const [r, q] = t.split(':'), k = r + ':' + (q || ''); b[k] = Math.min(4, (b[k] || 0) + 1); } return Object.entries(b); };
 /* compone: elige un recurso, lo rodea con los colores del mundo y se queda con lo que mejor fluye */
 const seen = [], used = [];
-M.compose = (key, mv, pal, { rnd = Math.random, n: want } = {}) => {
+M.compose = (key, mv, pal, { rnd = Math.random, n: want, fit } = {}) => {
   const mi = M.minorish(key.m), k0 = { r: 0, m: key.m }, st = M.SC[key.m].st, pick = L => L[Math.floor(rnd() * L.length)], P = t => M.fromPreset(t, 0)[0], bag = pal.flatMap(([t, w]) => Array(w).fill(t)), ok = mv.filter(v => (M.MV[v].mo === 'm') === mi), use = ok.length ? ok : Object.keys(M.MV).filter(v => (M.MV[v].mo === 'm') === mi).slice(0, 6);
   const lush = pal.reduce((a, [t, w]) => a + (/7|9|11|13|add|sus|6/.test(t.split(':')[1] || '') ? w : 0), 0) / Math.max(1, bag.length), pw = pal.length && pal.every(([t]) => t.split(':')[1] === '5');
   const byR = {}; for (const t of bag) { const [r, q] = t.split(':'); (byR[r] ??= []).push(q || ''); }
@@ -252,7 +252,7 @@ M.compose = (key, mv, pal, { rnd = Math.random, n: want } = {}) => {
     const out = L.filter(c => !M.inKey(c, k0)).length; if (out > Math.max(1, Math.floor(N / 2)) || L.filter(M.isDom).length > Math.ceil(N / 2)) continue;
     const f = M.flow(L, k0), sig = L.map(tri).join(), smooth = L.reduce((a, c, i) => a + Math.min(2, common(c, L[(i + 1) % N])), 0) / N, old = seen.indexOf(sig);
     if (!f.F.includes('c') && rnd() < .8) continue; if (Math.min(...f.st.map(x => x[0])) < -.6) continue;
-    cand.push([(v.id === core ? 1.2 : 0) + f.v * 1.1 + smooth * .55 + (out === 1 ? .35 : 0) + (N > 3 ? .3 : 0) + rnd() * 1.1 - (old >= 0 ? 2.5 : 0), L, v, sig]);
+    cand.push([(v.id === core ? 1.2 : 0) + f.v * 1.1 + smooth * .55 + (out === 1 ? .35 : 0) + (N > 3 ? .3 : 0) + (fit ? fit(L) : 0) + rnd() * 1.1 - (old >= 0 ? 2.5 : 0), L, v, sig]);
   }
   if (!cand.length) return null; cand.sort((a, b) => b[0] - a[0]); const [, L, v, sig] = cand[Math.floor(rnd() * Math.min(8, cand.length))]; used.unshift(v.id); used.length = Math.min(used.length, 6); seen.unshift(sig); seen.length = Math.min(seen.length, 40);
   const D = { 3: [[4, 4, 8], [8, 4, 4], [6, 2, 8]], 4: [[4, 4, 4, 4], [4, 4, 4, 4], [4, 4, 4, 4], [6, 2, 4, 4], [4, 4, 6, 2], [2, 2, 4, 8]], 5: [[4, 4, 4, 2, 2], [4, 2, 2, 4, 4], [2, 2, 4, 4, 4]], 6: [[4, 4, 2, 2, 2, 2], [2, 2, 4, 2, 2, 4], [4, 2, 2, 4, 2, 2]] }[L.length] || [L.map(() => 4)], d = pick(D);

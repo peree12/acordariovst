@@ -1,7 +1,7 @@
 /* Géneros. nombre | escala | velocidad | ritmo | sonido | gusto | sensación | progresiones típicas (separadas por ;) */
 {
 const F = [
-['Rock', '#ff7f6e', `
+['Rock', '#f7a58d', `
 indie:Indie rock|mayor|116|rasgueo|guitarra2|sueno,mezcla|Guitarras, energía|0:add9 9:m7 5:add9 7:sus4;0:maj7 3:maj7 5:add9 8:maj7;0:add9 4:m7 5:maj7 5:m6;5:maj7 0:add9 7:sus2 9:m7;0:add9 10:sus2 5:add9 0:sus4
 chile:Indie chileno|mayor|136|movido|guitarra2|sueno,simple|Tenso, luminoso, a coro|5:maj7 4:m7 2:m 0:maj7;0: 0:maj7 5:maj7 4:m7;0: 7: 9:m 5:maj7;5: 0: 3: 10:
 clasico:Rock clásico|mixo|122|rasgueo|guitarra4|simple|Riff y carretera|0: 10: 5: 0:;0: 5: 10: 5:
@@ -21,7 +21,7 @@ postrock:Post-rock|mayor|96|arpegio|guitarra3|sueno|Crece y explota|0:add9 9:m7 
 britpop:Britpop|mayor|108|rasgueo|guitarra|simple,|Coros para gritar|0: 10: 5: 0:;0: 4:m 9:m 5:
 surf:Surf rock|menor|156|pulso|guitarra2|simple|Reverb y playa|0:m 10: 8: 7:;0:m 5:m 7: 0:m
 psico:Psicodélico|mixo|104|arpegio|guitarra3|sueno|Mareo de colores|0: 10:maj7 5:maj7 0:;0:7 3: 5: 0:7`],
-['Shoegaze y dream', '#b39bff', `
+['Shoegaze y dream', '#bdb3f0', `
 shoegaze:Shoegaze|mayor|104|muro|guitarra3|sueno|Muro de guitarras|0:add9 5:add9 9:m7 7:add11;0:maj7:8 5:maj7:8;0:add9 4:m7 5:maj9 5:m6;5:maj7 0:sus2 9:m11 7:sus4
 dream:Dream pop|mayor|84|sostenido|guitarra3|sueno|Flota, suave|0:maj7 9:m7 5:maj7 7:sus4;0:maj7 5:maj9 0:maj7 5:m6;5:maj7 4:m7 9:m9 7:sus4
 nugaze:Nu gaze|menor|118|muro|guitarra3|sueno|Shoegaze moderno|0:madd9 8:maj7 3:add9 10:sus2;8:maj7:8 0:m11:8
@@ -32,7 +32,7 @@ ethereal:Ethereal wave|menor|100|arpegio|guitarra3|sueno|Gótico, etéreo|0:madd
 space:Space rock|dorica|94|muro|guitarra3|sueno|Órbita|0:m11:8 5:add9:8;0:m7 10:add9 5: 0:m7
 ambient:Ambient|lidia|60|sostenido|electrico|sueno|Quietud|0:maj9:8 2:add9:8;0:maj7#11:8 9:m11:8
 dreamwave:Chillwave|mayor|92|lofi|electrico|sueno,jazz|Verano borroso|5:maj9 4:m7 2:m9 0:maj9;0:maj7 9:m9 5:maj9 5:m6`],
-['Indie', '#8fb4ff', `
+['Indie', '#a9bfee', `
 triste:Indie triste|menor|92|arpegio|guitarra|sueno|Nostalgia, noche|0:m7 3:maj7 7:m7 5:add9;0:madd9 8:maj7 3:add9 10:sus2;0:m7 5:m7 8:maj7 7:m7;0:m 0:m:4:10 8:maj7 7:7
 indiepop:Indie pop|mayor|120|rasgueo|guitarra2|,sueno|Liviano, tierno|0:maj7 9:m7 2:m7 7:;5:maj7 4:m7 2:m7 0:maj7
 indiefolk:Indie folk|mayor|94|arpegio|guitarra|simple,sueno|Madera y voz|0: 5:add9 9:m 7:;0: 0::4:4 5:add9 0:
@@ -40,7 +40,7 @@ bedroom:Bedroom pop|mayor|88|lofi|guitarra2|jazz,sueno|En la pieza|5:maj7 4:m7 2
 lofiindie:Indie lo-fi|mayor|102|rasgueo|guitarra|simple|Casete, imperfecto|0: 4: 5: 5:m;0: 10: 5: 5:m
 chamber:Chamber pop|mayor|90|pulso|piano|,sueno|Cuerdas y piano|0: 0:maj7:4:11 9:m7 5:;0: 4:7 9:m 5:m
 synthindie:Indie electrónico|menor|118|house|electrico|sueno|Baile melancólico|0:m7 8:maj7 3:maj7 10:;8:maj7 10: 0:m7 7:m7`],
-['Jangle', '#7fe0b8', `
+['Jangle', '#a8dcc0', `
 jangle:Jangle pop|mayor|132|jangle|guitarra2|sueno|Guitarras que brillan|0:sus2 9:m7 5:add9 7:sus2;0: 2:m7 5:add9 7:sus4;5:maj9 7:6 9:m7 0:add9
 paisley:Paisley Underground|mixo|118|jangle|guitarra3|sueno|Jangle psicodélico|0:add9 10:add9 5: 0:sus4;0: 3:maj7 5:add9 10:sus2
 dunedin:Dunedin sound|mayor|140|pulso|guitarra2|sueno,simple|Nueva Zelanda, lo-fi|0: 5:add9 0:sus4 7:;0:add11 9:m7 5:add9 0:
@@ -52,7 +52,7 @@ folkrock:Folk rock 60s|mixo|120|jangle|guitarra2|sueno|Doce cuerdas|0: 10: 5: 0:
 powerpop:Power pop|mayor|136|rasgueo|guitarra4|simple,sueno|Coros y energía|0: 4:m 5: 7:sus4;0: 0:maj7 5: 5:m
 janglemod:Jangle moderno|mayor|112|jangle|guitarra2|mezcla,siete|maj7, chorus, tarde|0:maj7 5:add9 2:m7 7:sus4;5:maj7 4:m7 2:m7 0:maj9
 janglesad:Jangle triste|menor|120|jangle|guitarra2|sueno|Lluvia con brillo|0:madd9 3:add9 8:maj7 10:sus2;0:m7 10:add9 8:maj7 7:m7`],
-['Pop', '#ff9edb', `
+['Pop', '#f0b4d0', `
 pop:Pop|mayor|108|pulso|piano|simple,|Pegajoso, claro|=
 balada:Balada pop|mayor|72|arpegio|piano|simple,|Para cantar fuerte|0: 7::4:11 9:m 5:;0: 4:m 5: 5:m
 synthpop:Synthpop|menor|118|house|electrico|simple|Neón y sintes|0:m 8: 3: 10:;8: 10: 0:m 0:m
@@ -61,7 +61,7 @@ kpop:K-pop|menor|124|house|electrico|jazz,|Brillante, giros|8:maj7 10: 7:m7 0:m7
 disco:Disco|menor|118|disco|electrico|jazz|Pista de baile|0:m7 5:m7 10:7 3:maj7;0:m9 8:maj7 5:m9 7:7sus4
 hyperpop:Hyperpop|mayor|160|trap|electrico|simple|Saturado, azúcar|5: 7: 9:m 0:;5: 7: 4:m 9:m
 latinpop:Pop latino|menor|98|dembow|guitarra|simple|Verano en español|0:m 8: 3: 10:;0:m 5:m 8: 7:`],
-['Jazz', '#ffcf8a', `
+['Jazz', '#f2cf9d', `
 jazz:Jazz|mayor|120|swing|piano|jazz|Elegante, cálido|=
 jazzm:Jazz menor|menor|104|swing|piano|jazz|Humo, misterio|=
 bebop:Bebop|mayor|184|swing|piano|jazz|Rápido, virtuoso|0:maj7:2 9:7b9:2 2:m7:2 7:7:2 4:m7:2 9:7:2 2:m7:2 7:7:2;2:m9 7:13 0:maj9 9:7b9
@@ -78,7 +78,7 @@ rnb:R&B|menor|74|trap|electrico|jazz|Suave, nocturno|8:maj9 7:m7 0:m9 5:m9;5:m9 
 funk:Funk|dorica|106|disco|guitarra2|jazz|Puro ritmo|0:m9 5:9 0:m9 5:9;0:9:8 5:9:8
 blues:Blues|mixo|92|shuffle|guitarra2|blues|Doce compases|0:7 0:7 0:7 0:7 5:7 5:7 0:7 0:7 7:7 5:7 0:7 7:7;0:7 5:7 0:7 7:7
 gospel:Gospel|mayor|78|seis|piano|jazz|Iglesia, coros|0: 4:7 9:m7 5:maj9;5:maj9 6:dim7 0::4:7 9:7`],
-['Urbano y electrónica', '#7fd6ff', `
+['Urbano y electrónica', '#a5d3ea', `
 lofi:Lo-fi hip hop|menor|78|lofi|electrico|jazz|Estudiar con lluvia|5:m9 10:13 3:maj9 8:maj7;0:m9 8:maj7 5:m9 7:7#9
 boombap:Boom bap|menor|90|lofi|piano|jazz|Hip hop de los 90|0:m7:8 5:m7:8;0:m9 8:maj7 0:m9 7:7#9
 trap:Trap|menor|140|trap|piano|simple|Oscuro, 808|0:m:8 8::8;0:m 0:m 8: 7:
@@ -91,7 +91,7 @@ dnb:Drum and bass|menor|174|dnb|electrico|sueno,jazz|Veloz y atmosférico|0:m9:8
 futurebass:Future bass|mayor|150|trap|electrico|jazz,sueno|Explota en colores|5:maj9 7:add9 4:m7 9:m9;5:maj7 7: 9:m7 0:maj7
 synthwave:Synthwave|menor|100|pulso|electrico|simple|Auto, noche, 1984|0:m 8: 3: 10:;8: 10: 0:m 3:
 triphop:Trip hop|menor|84|lofi|electrico|jazz|Humo, tensión|0:m7:8 8:maj7 7:7b9;0:mmaj7 0:m7 0:m6 8:maj7`],
-['Latino', '#6fe3dd', `
+['Latino', '#a5dccf', `
 bossa:Bossa nova|mayor|126|bossa|guitarra|jazz|Playa, relajo|=
 bolero:Bolero|armonica|96|bossa|guitarra|simple,jazz|Drama, romance|=
 samba:Samba|mayor|168|bossa|guitarra|jazz|Fiesta|0:6/9 9:7b9 2:m7 7:7;0:maj7 1:dim7 2:m7 7:13
