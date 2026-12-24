@@ -39,6 +39,8 @@ const Q = {
   'maj13': { f: '1 3 5 7 13', n: 'séptima mayor con trecena', s: 'Amplio y lujoso, de jazz moderno.' },
   'm13':   { f: '1 b3 5 b7 13', n: 'menor trecena', s: 'Menor luminoso, con groove.' },
   '9sus4': { f: '1 4 5 b7 9', n: 'novena suspendida', s: 'Flota antes de resolver. City pop y R&B.' },
+  'maj7#5': { f: '1 3 #5 7', n: 'séptima mayor aumentada', s: 'Hermoso y extraño, sube sin permiso.', t: 'maj7♯5' },
+  '11':    { f: '1 5 b7 9 11', n: 'oncena', s: 'Suspendido y ancho, muy de soul y shoegaze.', t: '11' },
   '7#5':   { f: '1 3 #5 b7', n: 'séptima aumentada', s: 'Tensión con curva, empuja a un menor.', t: '7♯5' },
   '7#11':  { f: '1 3 5 b7 #11', n: 'séptima con oncena sostenida', s: 'Dominante misterioso, de película.', t: '7♯11' },
   'dim':   { f: '1 b3 b5', n: 'disminuido', s: 'Inquieto. Sirve de paso entre dos acordes.', t: '°' },
@@ -60,7 +62,30 @@ const SC = {
   pentaM:  { f: '1 2 3 5 6', n: 'Pentatónica mayor', s: 'Simple y feliz. Casi imposible equivocarse.', u: 'Melodías de pop, country y folk.' },
   pentam:  { f: '1 b3 4 5 b7', n: 'Pentatónica menor', s: 'Rockera y directa.', u: 'Solos de rock y blues, riffs.' },
   blues:   { f: '1 b3 4 b5 5 b7', n: 'Blues', s: 'Sucia y expresiva.', u: 'Blues, rock, solos con actitud.' },
-  bebop:   { f: '1 2 3 4 5 6 b7 7', n: 'Bebop dominante', s: 'Fluida, para correr notas.', u: 'Líneas de jazz sobre acordes 7.' }
+  bebop:   { f: '1 2 3 4 5 6 b7 7', n: 'Bebop dominante', s: 'Fluida, para correr notas.', u: 'Líneas de jazz sobre acordes 7.' },
+  /* catálogo ampliado con la biblioteca MusicTheory de Cem Olcay (licencia MIT); descripciones propias */
+  locria:  { f: '1 b2 b3 4 b5 b6 b7', n: 'Locria', s: 'Inestable, no tiene dónde apoyarse.', u: 'Metal y pasajes de tensión.' },
+  frigiaM: { f: '1 b2 3 4 5 b6 b7', n: 'Frigia mayor', s: 'Flamenco puro: mayor, pero con fuego.', u: 'Flamenco, surf, metal.' },
+  lidiaD:  { f: '1 2 3 #4 5 6 b7', n: 'Lidia dominante', s: 'Brillante y un poco torcida.', u: 'Funk, fusión, un acorde 7 que no resuelve.' },
+  armoM:   { f: '1 2 3 4 5 b6 7', n: 'Mayor armónica', s: 'Mayor que se nubla justo antes de volver a casa.', u: 'Bolero, bossa, el paseo que se vuelve menor.' },
+  doriaU:  { f: '1 2 b3 #4 5 6 b7', n: 'Dórica ucraniana', s: 'Dórica con un salto raro al medio.', u: 'Folk del este, postpunk con misterio.' },
+  hungara: { f: '1 2 b3 #4 5 b6 7', n: 'Húngara menor', s: 'Gitana y teatral.', u: 'Tango oscuro, cine, metal.' },
+  doble:   { f: '1 b2 3 4 5 b6 7', n: 'Doble armónica', s: 'Dos saltos grandes, sabor a medio oriente.', u: 'Surf, psicodelia.' },
+  napoM:   { f: '1 b2 b3 4 5 b6 7', n: 'Napolitana menor', s: 'Clásica y trágica.', u: 'Bandas sonoras, balada dramática.' },
+  alterada:{ f: '1 b2 b3 b4 b5 b6 b7', n: 'Alterada', s: 'Todas las tensiones juntas.', u: 'Solos sobre un acorde 7 que cae a casa.' },
+  tonos:   { f: '1 2 3 #4 #5 b7', n: 'Tonos enteros', s: 'Sin gravedad, como un sueño.', u: 'Dream pop, transiciones.' },
+  dismi:   { f: '1 2 b3 4 b5 b6 6 7', n: 'Disminuida', s: 'Simétrica, siempre a punto de caer.', u: 'Suspenso, jazz.' },
+  bluesM:  { f: '1 2 b3 3 5 6', n: 'Blues mayor', s: 'Dulce con un guiño.', u: 'Soul, country, rock clásico.' },
+  pentaN:  { f: '1 2 4 5 b7', n: 'Pentatónica suspendida', s: 'Ni alegre ni triste: flota.', u: 'Shoegaze, postrock, acordes sus.' },
+  hiraj:   { f: '1 2 b3 5 b6', n: 'Hirajoshi', s: 'Japonesa, quieta y triste.', u: 'Math rock, ambient, intros.' },
+  kumoi:   { f: '1 2 b3 5 6', n: 'Kumoi', s: 'Japonesa más luminosa.', u: 'Lo-fi, folk.' },
+  insen:   { f: '1 b2 4 5 b7', n: 'In sen', s: 'Japonesa, tensa y vacía.', u: 'Post-rock, bandas sonoras.' },
+  sakura:  { f: '1 b2 4 5 b6', n: 'Sakura', s: 'Delicada, como caja de música.', u: 'Ambient, melodías cortas.' },
+  yo:      { f: '1 2 4 5 6', n: 'Yo', s: 'Japonesa abierta y calmada.', u: 'Folk, indie tranquilo.' },
+  ryukyu:  { f: '1 3 4 5 7', n: 'Ryukyu', s: 'Isleña y juguetona.', u: 'City pop, surf.' },
+  pelog:   { f: '1 b2 b3 5 b6', n: 'Pelog', s: 'Hipnótica, de campanas.', u: 'Space rock, dub.' },
+  prome:   { f: '1 2 3 #4 6 b7', n: 'Prometeo', s: 'Mística, no termina de decidirse.', u: 'Dream pop, progresivo.' },
+  bebopM:  { f: '1 2 3 4 5 b6 6 7', n: 'Bebop mayor', s: 'Mayor con una nota de paso.', u: 'Jazz, bossa.' }
 };
 for (const k in SC) { SC[k].i = P(SC[k].f); SC[k].st = SC[k].i.map(x => x[1]); }
 
@@ -195,7 +220,7 @@ function nextChords(prev, key, rich) {
   }
   return out;
 }
-const MAJ = ['maj7', 'add9', 'maj9', '6', '6/9', 'sus2', 'add11', 'maj13', 'maj7#11', 'sus4', ''], DOM = ['7', '9', '13', '7sus4', '9sus4', '7b9', '7#9', '7#5', '7#11'], MIN = ['m7', 'm9', 'madd9', 'm11', 'm6', 'm13', 'mmaj7', 'm'];
+const MAJ = ['maj7', 'add9', 'maj9', '6', '6/9', 'sus2', 'add11', 'maj13', 'maj7#11', 'maj7#5', 'sus4', ''], DOM = ['7', '9', '13', '7sus4', '9sus4', '11', '7b9', '7#9', '7#5', '7#11'], MIN = ['m7', 'm9', 'madd9', 'm11', 'm6', 'm13', 'mmaj7', 'm'];
 /* todos los colores para una misma raíz: primero los que calzan con el tono */
 function colors(c, key) {
   const st = SC[key.m].st, rel = mod(c.r - key.r), t = triad(c), dom = isDom(c) || rel === 7 && t === '' && func(c, key) === 't', fits = q => Q[q].i.every(x => st.includes(mod(rel + x[1])));
@@ -468,7 +493,8 @@ function box(r, sc, k) {
   for (let m = 40; m < 100; m++) if (st.includes(mod(m - r))) lad.push(m);
   let i = lad.findIndex(m => mod(m - r) === st[mod(k, st.length)]), out = [];
   const place = i => TUN.flatMap((t, s) => lad.slice(i + s * per, i + (s + 1) * per).map(m => ({ s, f: m - t, m })));
-  out = place(i); if (out.some(n => n.f < 0)) { out = place(i + st.length); }
+  if (st.length === 6 && sc !== 'blues') { let f0 = lad[i] - 40; if (f0 < 1) f0 += 12; let last = 0; TUN.forEach((t, s) => { for (let f = f0 - 1; f <= f0 + 4; f++) if (st.includes(mod(t + f - r)) && t + f > last && (s || f >= f0)) { out.push({ s, f, m: t + f }); last = t + f; } }); } else out = place(i);
+  if (out.some(n => n.f < 0)) { out = place(i + st.length); }
   if (sc === 'blues') { const lo = Math.min(...out.map(n => n.f)), hi = Math.max(...out.map(n => n.f)); TUN.forEach((t, s) => { for (let f = lo; f <= hi; f++) if (mod(t + f - r) === 6) out.push({ s, f, m: t + f, blue: 1 }); }); }
   TUN.forEach((_, s) => { const L = out.filter(n => n.s === s), a = Math.min(...L.map(n => n.f)); const lo = Math.min(...out.map(n => n.f));
     L.forEach(n => { const d = n.f - (per === 3 ? a : lo); n.g = n.f === 0 ? 0 : per === 3 ? [1, 2, d === 2 && L.some(x => x.f - a === 4) ? 2 : 3, 3, 4, 4][d] ?? 4 : Math.min(4, d + 1); });

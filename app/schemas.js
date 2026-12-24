@@ -7,12 +7,12 @@ doowop|Doo-wop|0: 9:m 5: 7:|La vuelta de los 50. Cada acorde prepara al siguient
 soul|Vuelta soul 1-6-2-5|0:maj7 9:m7 2:m7 7:7|Doo-wop con séptimas. La cama de medio soul y R&B.
 rayuela|Rayuela|5: 7: 9:m 0:|Sube, sube, se desvía a la sombra y recién ahí llega a casa.
 real|Camino real|5:maj7 7:7 4:m7 9:m7|El clásico del pop japonés: promete casa y nunca descansa del todo.
-dos|Just the Two of Us|5:maj7 4:7 9:m7 0:7|Un acorde con empujón cae en la sombra y otro te devuelve al inicio. Elegante y nocturno.
+dos|Vuelta nocturna|5:maj7 4:7 9:m7 0:7|Un acorde con empujón cae en la sombra y otro te devuelve al inicio. Elegante y nocturno.
 iivi|Paseo, tensión, casa (ii-V-I)|2:m7 7:7 0:maj7:8|El motor del jazz: dos caídas por quintas y a descansar.
 vuelta|Vuelta 3-6-2-5|4:m7 9:7 2:m7 7:7|Cadena de quintas: cada acorde empuja al que sigue.
 trasera|Puerta trasera|2:m7 10:7 0:maj7:8|Llega a casa por el patio: el ♭VII reemplaza a la tensión de siempre.
 tritono|ii-V-I con tritono|2:m7 1:7 0:maj7:8|La tensión baja un semitono en vez de saltar. Muy bossa y jazz.
-jobim|Vuelta de Jobim|0:maj7 2:7 2:m7 7:7|El segundo acorde brilla en mayor y después se apaga en menor.
+jobim|Vuelta de bossa|0:maj7 2:7 2:m7 7:7|El segundo acorde brilla en mayor y después se apaga en menor.
 canon|Canon|0: 7: 9:m 4:m 5: 0: 5: 7:|Viaje largo por la familia completa. Emotivo y amplio.
 mixo|Rock mixolidio|0: 10: 5: 0:|El ♭VII baja a paseo y a casa. Riff de carretera.
 cadena|Caída de cuartas|8::2 3::2 10::2 5::2 0::8|Cuatro acordes que caen encadenados hasta casa. Épico.
@@ -70,7 +70,8 @@ const TR = L => L.map(c => ({ ...c }));
 for (const l of G.trim().split(/[\n|]/)) { const [id, a] = l.split(':'), p = M.PRE.find(p => p.id === id); if (!p) throw Error('género ' + id); p.arq = a.split(' ').map(x => { if (!M.ARQ[x]) throw Error('esquema ' + x); return M.ARQ[x]; }); p.p = [...p.arq.map(x => ({ n: x.n, s: x.s, w: x.w })), ...p.p.filter(x => !p.arq.some(y => y.s === x.s)).map((x, i) => ({ ...x, n: /^Típica/.test(x.n) ? 'Del género ' + (i + 1) : x.n }))]; }
 const plan = M.original;
 M.original = (key, style, wild = 1, role = 'verso', color = 'auto', rnd = Math.random) => {
-  const g = M.PRE.find(p => p.id === style); if (!g?.arq || rnd() < .15) return plan(key, style, wild, role, color);
+  const g = M.PRE.find(p => p.id === style); if (!g?.arq || rnd() < .12) return plan(key, style, wild, role, color);
+  if (color === 'auto' && g.mv && g.taste[0] !== 'blues' && g.m === key.m && rnd() < .6) { const L = M.compose(key, g.mv, M.genPal(g), { rnd }), pw = g.taste[0] === 'power'; if (L) return pw ? Object.assign(L.map(c => ({ ...c, q: '5' })), { from: L.from }) : L; }
   const pick = a => a[Math.floor(rnd() * a.length)], fam = M.family(key, 4), all = [], eq = (a, b) => a.length === b.length && a.every((c, i) => c.r === b[i].r && M.triad(c) === M.triad(b[i]));
   for (let k = 0; k < 40; k++) {
     const q = pick(g.arq), base = M.fromPreset(q.s, key.r); let L = TR(base); const long = L.length > 7, rich = L.some(c => M.triad(c) !== c.q);
