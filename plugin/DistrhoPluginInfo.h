@@ -1,6 +1,6 @@
 #ifndef DISTRHO_PLUGIN_INFO_H_INCLUDED
 #define DISTRHO_PLUGIN_INFO_H_INCLUDED
-#define ACORDARIO_VERSION "1.5.0"
+#define ACORDARIO_VERSION "1.6.0"
 #define DISTRHO_PLUGIN_BRAND   "foco.andres"
 #define DISTRHO_PLUGIN_NAME    "Acordario"
 #define DISTRHO_PLUGIN_URI     "https://focoandres.cl/acordario/completo"
