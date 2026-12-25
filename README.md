@@ -35,7 +35,7 @@ GitHub lo arma, lo prueba en Windows y publica la versión. Quien tenga el progr
 
 ## Créditos
 
-Piano: Salamander Grand Piano, de Alexander Holm (CC BY 3.0). Guitarras y bajo: tonejs-instruments, de Nicholaus Brosowsky (CC BY 3.0). Recortados y ajustados en volumen. Plugin con [DPF](https://github.com/DISTRHO/DPF) y [CHOC](https://github.com/Tracktion/choc) (ISC). Programa con [Electron](https://www.electronjs.org) (MIT). Letras Familjen Grotesk y Figtree (OFL 1.1).
+Piano: Salamander Grand Piano, de Alexander Holm (CC BY 3.0). Guitarras y bajo: tonejs-instruments, de Nicholaus Brosowsky (CC BY 3.0). Recortados y ajustados en volumen. Plugin con [DPF](https://github.com/DISTRHO/DPF) y [CHOC](https://github.com/Tracktion/choc) (ISC). Programa con [Electron](https://www.electronjs.org) (MIT). Letras Bagel Fat One y Familjen Grotesk (OFL 1.1).
 
 Parte del catálogo de escalas viene de [MusicTheory](https://github.com/cemolcay/MusicTheory), de Cem Olcay (MIT). El capo, el espejo y los golpes repartidos están inspirados en [MusicTheoryJS](https://github.com/Zachacious/MusicTheoryJS), de Zach Moore (ISC). Los avisos completos están en [LICENCIAS.md](LICENCIAS.md).
 
