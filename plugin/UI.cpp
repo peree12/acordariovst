@@ -18,7 +18,7 @@ public:
 protected:
   void parameterChanged(uint32_t i, float x) override { if (i < kCount) par[i] = x; UI::parameterChanged(i, x); }
   void stateChanged(const char* k, const char* x) override { if (std::strcmp(k, "ui")) return; ui = x; if (page) UI::stateChanged(k, x); }
-  void uiIdle() override { if (!warned) { warned = true; if (!webReady()) noWeb(); } if (!pend.empty()) { const std::string p = pend; pend.clear(); dragFile(p); evalJS("HOST.dragged()"); } }
+  void uiIdle() override { if (!warned) { warned = true; if (!webReady()) { note("sin ventana"); if (!std::getenv("ACORDARIO_LOG")) noWeb(); } } if (!pend.empty()) { const std::string p = pend; pend.clear(); dragFile(p); evalJS("HOST.dragged()"); } }
   void webMessage(char* m) override {
     if (!std::strcmp(m, "ready")) { page = true; note("ventana lista"); std::string j = "HOST.boot('" + ui + "',["; for (int i = 0; i < kCount; ++i) { j += std::to_string((int)par[i]); j += ','; } j += "])"; evalJS(j.c_str()); return; }
     if (!std::strncmp(m, "nota ", 5)) { note(m + 5); return; }
