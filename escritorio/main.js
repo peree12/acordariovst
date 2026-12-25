@@ -6,7 +6,7 @@ if (!app.requestSingleInstanceLock()) app.quit();
 app.whenReady().then(() => {
   protocol.handle('acordario', r => { const f = path.normalize(path.join(ROOT, decodeURIComponent(new URL(r.url).pathname))); return f.startsWith(ROOT) ? net.fetch(pathToFileURL(f).href) : new Response('', { status: 404 }); });
   Menu.setApplicationMenu(null);
-  const w = new BrowserWindow({ width: 1440, height: 900, minWidth: 420, minHeight: 600, backgroundColor: '#0b0720', title: 'Acordario', icon: path.join(__dirname, 'icon.png'), webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true, autoplayPolicy: 'no-user-gesture-required' } });
+  const w = new BrowserWindow({ width: 1440, height: 900, minWidth: 420, minHeight: 600, backgroundColor: '#efecf4', title: 'Acordario', icon: path.join(__dirname, 'icon.png'), webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true, autoplayPolicy: 'no-user-gesture-required' } });
   w.loadURL('acordario://app/index.html');
   const out = u => { if (/^https:\/\//.test(u)) shell.openExternal(u); };
   w.webContents.setWindowOpenHandler(({ url }) => { out(url); return { action: 'deny' }; });
