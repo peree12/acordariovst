@@ -26,7 +26,7 @@ protected:
   const char* getMaker() const override { return "foco.andres"; }
   const char* getHomePage() const override { return "https://focoandres.cl"; }
   const char* getLicense() const override { return "Propietaria"; }
-  uint32_t getVersion() const override { return d_version(1, 6, 0); }
+  uint32_t getVersion() const override { return d_version(1, 7, 0); }
   void initParameter(uint32_t i, Parameter& p) override {
     static const char* const N[] = {"Tocar","Seguir al DAW","Melodia segura","Volumen","Espacio","Brillo","Cuerpo","Humano","Posicion","Nivel","DAW tocando"};
     static const char* const S[] = {"play","follow","safe","vol","space","tone","body","human","pos","level","host"};
