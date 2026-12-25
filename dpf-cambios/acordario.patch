@@ -1,6 +1,8 @@
+diff --git a/distrho/DistrhoUI.hpp b/distrho/DistrhoUI.hpp
+index 77418403..f72785d5 100644
 --- a/distrho/DistrhoUI.hpp
 +++ b/distrho/DistrhoUI.hpp
-@@ -237,6 +237,13 @@
+@@ -237,6 +237,13 @@ protected:
      virtual void stateChanged(const char* key, const char* value);
  #endif
  
@@ -14,9 +16,11 @@
     /* --------------------------------------------------------------------------------------------------------
      * DSP/Plugin Callbacks (optional) */
  
+diff --git a/distrho/extra/WebViewWin32.hpp b/distrho/extra/WebViewWin32.hpp
+index c3450874..a67db5a9 100644
 --- a/distrho/extra/WebViewWin32.hpp
 +++ b/distrho/extra/WebViewWin32.hpp
-@@ -64,7 +64,7 @@
+@@ -64,7 +64,7 @@ WebView* webview_choc_create(const WEB_VIEW_NAMESPACE::WebViewOptions& opts)
  {
      WebView::Options wopts;
      wopts.acceptsFirstMouseClick = true;
@@ -25,9 +29,145 @@
  
      std::unique_ptr<WebView> webview = std::make_unique<WebView>(wopts);
      DISTRHO_SAFE_ASSERT_RETURN(webview->loadedOK(), nullptr);
+diff --git a/distrho/extra/choc/choc_WebView.h b/distrho/extra/choc/choc_WebView.h
+index fb885947..85d992cc 100644
 --- a/distrho/extra/choc/choc_WebView.h
 +++ b/distrho/extra/choc/choc_WebView.h
-@@ -858,14 +858,15 @@
+@@ -504,6 +504,8 @@ struct WebView::Pimpl
+ 
+     ~Pimpl()
+     {
++        detachHandler(); // Acordario: una respuesta tardia de Windows ya no toca memoria liberada
++
+         if (coreWebView != nullptr)
+         {
+             coreWebView->Release();
+@@ -547,6 +549,7 @@ struct WebView::Pimpl
+     }
+ 
+ private:
++    struct EventHandler;
+     WindowClass windowClass { L"CHOCWebView", (WNDPROC) wndProc };
+     HWNDHolder hwnd;
+ 
+@@ -615,6 +618,8 @@ private:
+         if (auto userDataFolder = getUserDataFolder(); ! userDataFolder.empty())
+         {
+             COMPtr<EventHandler> handler (new EventHandler (*this));
++            handler.object->AddRef();
++            activeHandler = handler.object;
+             webviewInitialising.test_and_set();
+ 
+             if (auto createCoreWebView2EnvironmentWithOptions = (decltype(&CreateCoreWebView2EnvironmentWithOptions))
+@@ -623,7 +628,7 @@ private:
+                 if (createCoreWebView2EnvironmentWithOptions (nullptr, userDataFolder.c_str(), nullptr, handler) == S_OK)
+                 {
+                     MSG msg;
+-                    auto timeoutTimer = SetTimer ({}, {}, 6000, {});
++                    auto timeoutTimer = SetTimer ({}, {}, 30000, {}) /* Acordario: 6 s no alcanzan en un PC ocupado */;
+ 
+                     while (webviewInitialising.test_and_set() && GetMessage (std::addressof (msg), nullptr, 0, 0))
+                     {
+@@ -762,7 +767,7 @@ private:
+                            public ICoreWebView2PermissionRequestedEventHandler,
+                            public ICoreWebView2WebResourceRequestedEventHandler
+     {
+-        EventHandler (Pimpl& p) : ownerPimpl (p) {}
++        EventHandler (Pimpl& p) : ownerPimpl (std::addressof (p)) {}
+         EventHandler (const EventHandler&) = delete;
+         EventHandler (EventHandler&&) = delete;
+         EventHandler& operator= (const EventHandler&) = delete;
+@@ -775,42 +780,54 @@ private:
+ 
+         HRESULT STDMETHODCALLTYPE Invoke (HRESULT, ICoreWebView2Environment* env) override
+         {
+-            if (env == nullptr)
++            if (ownerPimpl == nullptr)
+                 return E_FAIL;
+ 
+-            if (! ownerPimpl.environmentCreated (env))
++            if (env == nullptr || ! ownerPimpl->environmentCreated (env))
++            {
++                ownerPimpl->webviewCreated (nullptr, nullptr);
+                 return E_FAIL;
++            }
+ 
+-            env->CreateCoreWebView2Controller (ownerPimpl.hwnd, this);
++            env->CreateCoreWebView2Controller (ownerPimpl->hwnd, this);
+             return S_OK;
+         }
+ 
+         HRESULT STDMETHODCALLTYPE Invoke (HRESULT, ICoreWebView2Controller* controller) override
+         {
++            if (ownerPimpl == nullptr)
++                return E_FAIL;
++
+             if (controller == nullptr)
++            {
++                ownerPimpl->webviewCreated (nullptr, nullptr);
+                 return E_FAIL;
++            }
+ 
+             ICoreWebView2* view = {};
+             controller->get_CoreWebView2 (std::addressof (view));
+ 
+             if (view == nullptr)
++            {
++                ownerPimpl->webviewCreated (nullptr, nullptr);
+                 return E_FAIL;
++            }
+ 
+             EventRegistrationToken token;
+             view->add_WebMessageReceived (this, std::addressof (token));
+             view->add_PermissionRequested (this, std::addressof (token));
+-            ownerPimpl.webviewCreated (controller, view);
++            ownerPimpl->webviewCreated (controller, view);
+             return S_OK;
+         }
+ 
+         HRESULT STDMETHODCALLTYPE Invoke (ICoreWebView2* sender, ICoreWebView2WebMessageReceivedEventArgs* args) override
+         {
+-            if (sender == nullptr)
++            if (sender == nullptr || ownerPimpl == nullptr)
+                 return E_FAIL;
+ 
+             LPWSTR message = {};
+             args->TryGetWebMessageAsString (std::addressof (message));
+-            ownerPimpl.owner.invokeBinding (createUTF8FromUTF16 (message));
++            ownerPimpl->owner.invokeBinding (createUTF8FromUTF16 (message));
+             sender->PostWebMessageAsString (message);
+             CoTaskMemFree (message);
+             return S_OK;
+@@ -829,13 +846,26 @@ private:
+ 
+         HRESULT STDMETHODCALLTYPE Invoke (ICoreWebView2*, ICoreWebView2WebResourceRequestedEventArgs* args) override
+         {
+-            return ownerPimpl.onResourceRequested (args);
++            return ownerPimpl != nullptr ? ownerPimpl->onResourceRequested (args) : E_FAIL;
+         }
+ 
+-        Pimpl& ownerPimpl;
++        Pimpl* ownerPimpl;
+         std::atomic<ULONG> refCount { 0 };
+     };
+ 
++    //==============================================================================
++    EventHandler* activeHandler = nullptr;
++
++    void detachHandler()
++    {
++        if (activeHandler != nullptr)
++        {
++            activeHandler->ownerPimpl = nullptr;
++            activeHandler->Release();
++            activeHandler = nullptr;
++        }
++    }
++
+     //==============================================================================
+     WebView& owner;
+     MemoryDLL webviewDLL;
+@@ -858,14 +888,15 @@ private:
          if (lastSlash != std::wstring::npos)
              currentExeName = currentExeName.substr (lastSlash + 1);
  
@@ -45,9 +185,11 @@
          }
  
          return {};
+diff --git a/distrho/src/DistrhoUI.cpp b/distrho/src/DistrhoUI.cpp
+index 0241b59c..eec8bceb 100644
 --- a/distrho/src/DistrhoUI.cpp
 +++ b/distrho/src/DistrhoUI.cpp
-@@ -78,6 +78,8 @@
+@@ -78,6 +78,8 @@ END_NAMESPACE_DISTRHO
  # undef Window
  #endif
  
@@ -56,7 +198,7 @@
  #include "src/TopLevelWidgetPrivateData.hpp"
  #include "src/WindowPrivateData.hpp"
  #include "DistrhoUIPrivateData.hpp"
-@@ -204,12 +206,27 @@
+@@ -204,12 +206,27 @@ PluginWindow& UI::PrivateData::createNextWindow(UI* const ui, uint width, uint h
              path += "/resources";
          }
  
@@ -87,7 +229,7 @@
  "editParameter = function(index, started){ postMessage('editparam ' + index + ' ' + (started ? '1' : '0')) };"
  "setParameterValue = function(index, value){ postMessage('setparam ' + index + ' ' + value) };"
  #if DISTRHO_PLUGIN_WANT_STATE
-@@ -315,6 +332,13 @@
+@@ -315,6 +332,13 @@ void UI::PrivateData::webViewMessageCallback(void* const arg, char* const msg)
      }
     #endif
  
@@ -101,7 +243,7 @@
      d_stderr("UI received unknown message '%s'", msg);
  }
  #endif
-@@ -360,6 +384,11 @@
+@@ -360,6 +384,11 @@ UI::~UI()
     #endif
  }
  
@@ -113,7 +255,7 @@
  /* ------------------------------------------------------------------------------------------------------------
   * Host state */
  
-@@ -578,6 +607,10 @@
+@@ -578,6 +607,10 @@ void UI::uiFileBrowserSelected(const char*)
  void UI::onResize(const ResizeEvent& ev)
  {
      UIWidget::onResize(ev);
@@ -124,9 +266,11 @@
  
     #if ! DISTRHO_UI_USES_SIZE_REQUEST
      if (uiData->initializing)
+diff --git a/distrho/src/DistrhoUIPrivateData.hpp b/distrho/src/DistrhoUIPrivateData.hpp
+index 108e76b6..9f5b6489 100644
 --- a/distrho/src/DistrhoUIPrivateData.hpp
 +++ b/distrho/src/DistrhoUIPrivateData.hpp
-@@ -262,6 +262,7 @@
+@@ -262,6 +262,7 @@ struct UI::PrivateData {
      ScopedPointer<PluginWindow> window;
     #if DISTRHO_UI_USE_WEB_VIEW
      WebViewHandle webview;
@@ -134,7 +278,7 @@
     #endif
  
      // DSP
-@@ -297,6 +298,7 @@
+@@ -297,6 +298,7 @@ struct UI::PrivateData {
            window(nullptr),
           #if DISTRHO_UI_USE_WEB_VIEW
            webview(nullptr),
