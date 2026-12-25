@@ -1,3 +1,5 @@
+![Acordario: tu progresión como un mural de papel recortado](muestras/portada.png)
+
 # Acordario
 
 Una ayuda para salir del bloqueo creativo y escribir tus propias canciones, sin saber teoría. Hecho por [foco.andrés](https://focoandres.cl).
@@ -5,6 +7,8 @@ Una ayuda para salir del bloqueo creativo y escribir tus propias canciones, sin 
 Lo hice para salir de mi propio bloqueo. La idea no es depender de la app: te da un punto de partida según el género que haces, te explica por qué funciona y te empuja a cambiarlo hasta que sea tuyo. Las progresiones, las letras y las decisiones son del músico.
 
 **[Descargar para Windows](https://github.com/peree12/acordariovst/releases/latest)**: trae el programa y el plugin VST3 para FL Studio, Ableton Live, Reaper, Cubase, Studio One y otros DAW de 64 bits.
+
+![Acordario en uso: la intro, elegir una emoción y escuchar la progresión](muestras/acordario.gif)
 
 - 104 géneros con sus propios recursos de armonía. Compone algo nuevo cada vez y te dice de qué idea nace.
 - Eliges qué quieres transmitir (alegre, melancólica, soñadora y once más) y se mezcla con tu género.
@@ -14,6 +18,16 @@ Lo hice para salir de mi propio bloqueo. La idea no es depender de la app: te da
 - Los acordes salen como MIDI para arrastrar a tu DAW.
 
 Windows puede avisar que el programa no está firmado: "Más información", "Ejecutar de todas formas".
+
+## Cómo se ve
+
+| Qué quieres transmitir | Cómo se toca, en papel de noche |
+| --- | --- |
+| ![Mapa de emociones bajo el mural de acordes](muestras/crear.png) | ![Un acorde en guitarra y piano](muestras/noche.png) |
+| **Por qué funciona tu progresión** | **Tus ideas guardadas** |
+| ![Explicación de cada acorde](muestras/logica.png) | ![Tres canciones de muestra en Guardados](muestras/guardados.png) |
+
+Cada pliego es un acorde: la puerta es casa, las olas son paseo, la estrella es tensión y la flor es color.
 
 ## Qué hay en este repositorio
 
@@ -25,6 +39,7 @@ Windows puede avisar que el programa no está firmado: "Más información", "Eje
 | `plugin-ligero` | El plugin de la versión 1.0 |
 | `sonidos` | Muestras para los plugins |
 | `instalador` | El instalador de Windows |
+| `muestras` | Las imágenes de esta página |
 
 ## Sacar una versión nueva
 

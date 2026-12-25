@@ -1,4 +1,8 @@
-Novedades de Acordario 1.7
+Novedades de Acordario 1.8
+
+- Corregido: en los acordes largos, la figura tapaba el nombre.
+
+Lo que trajo la 1.7:
 
 - Diseño nuevo de papel recortado: tu progresión es un mural y cada acorde tiene su propia figura. Una sola herramienta a la vista a la vez.
 - Papel claro o de noche, en Ajustes.
@@ -7,4 +11,4 @@ Novedades de Acordario 1.7
 - Si actualizas algo guardado, puedes volver a la versión anterior.
 - Intro al abrir. Se salta con un toque y se apaga en Ayuda.
 
-Para instalar, descarga Acordario-1.7-instalar.exe. Cierra tu DAW antes.
+Para instalar, descarga Acordario-1.8-instalar.exe. Cierra tu DAW antes.
