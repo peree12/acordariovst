@@ -1,7 +1,7 @@
-﻿Acordario 1.6, hecho por foco.andrés (focoandres.cl)
+﻿Acordario 1.7, hecho por foco.andrés (focoandres.cl)
 
 Instalar o actualizar
-Cierra tu DAW, abre "Acordario-1.6-instalar.exe" y sigue los pasos. Si ya tenías Acordario, lo reemplaza y tus canciones se quedan.
+Cierra tu DAW, abre "Acordario-1.7-instalar.exe" y sigue los pasos. Si ya tenías Acordario, lo reemplaza y tus canciones se quedan.
 Windows puede mostrar "Windows protegió su PC" porque el programa no está firmado: toca "Más información" y "Ejecutar de todas formas".
 Desde esta versión el programa avisa solo cuando sale otra. También está en Ayuda (?), "Buscar actualización".
 
@@ -21,7 +21,7 @@ Créditos
 Piano: Salamander Grand Piano, de Alexander Holm, licencia CC BY 3.0. Recortado y normalizado.
 Guitarras y bajo: tonejs-instruments, de Nicholaus Brosowsky, licencia CC BY 3.0. Recortados y normalizados.
 https://creativecommons.org/licenses/by/3.0/
-Letras: Familjen Grotesk y Figtree, licencia SIL Open Font License 1.1 (openfontlicense.org).
+Letras: Bagel Fat One y Familjen Grotesk, licencia SIL Open Font License 1.1 (openfontlicense.org).
 El plugin usa DPF, de Filipe Coelho y otros, licencia ISC, y CHOC, de Tracktion, licencia ISC. Ver LICENCIA-DPF.txt.
 El programa usa Electron, licencia MIT.
 Parte del catálogo de escalas viene de MusicTheory, de Cem Olcay, licencia MIT. El capo, el espejo y los golpes repartidos están inspirados en MusicTheoryJS, de Zach Moore, licencia ISC. Ver LICENCIAS.md en el repositorio.
