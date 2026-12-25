@@ -1,7 +1,7 @@
-﻿Acordario 1.7, hecho por foco.andrés (focoandres.cl)
+﻿Acordario 1.8, hecho por foco.andrés (focoandres.cl)
 
 Instalar o actualizar
-Cierra tu DAW, abre "Acordario-1.7-instalar.exe" y sigue los pasos. Si ya tenías Acordario, lo reemplaza y tus canciones se quedan.
+Cierra tu DAW, abre "Acordario-1.8-instalar.exe" y sigue los pasos. Si ya tenías Acordario, lo reemplaza y tus canciones se quedan.
 Windows puede mostrar "Windows protegió su PC" porque el programa no está firmado: toca "Más información" y "Ejecutar de todas formas".
 Desde esta versión el programa avisa solo cuando sale otra. También está en Ayuda (?), "Buscar actualización".
 

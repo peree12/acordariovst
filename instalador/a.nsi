@@ -2,21 +2,21 @@
 SetCompressor /SOLID lzma
 !include MUI2.nsh
 !include x64.nsh
-Name "Acordario 1.7"
-!define V "1.7"
+Name "Acordario 1.8"
+!define V "1.8"
 OutFile "Acordario-${V}-instalar.exe"
 InstallDir "$PROGRAMFILES64\Acordario"
 RequestExecutionLevel admin
 BrandingText "foco.andrés"
-VIProductVersion 1.7.0.0
+VIProductVersion 1.8.0.0
 VIAddVersionKey ProductName "Acordario"
 VIAddVersionKey CompanyName "foco.andrés"
 VIAddVersionKey FileDescription "Instalador de Acordario"
-VIAddVersionKey FileVersion "1.7.0"
+VIAddVersionKey FileVersion "1.8.0"
 VIAddVersionKey LegalCopyright "foco.andrés"
 !define MUI_ICON acordario.ico
 !define MUI_UNICON acordario.ico
-!define MUI_WELCOMEPAGE_TITLE "Instalar Acordario 1.7"
+!define MUI_WELCOMEPAGE_TITLE "Instalar Acordario 1.8"
 !define MUI_WELCOMEPAGE_TEXT "Acordes, progresiones, letras y solos para tus canciones.$\r$\n$\r$\nSi ya tienes Acordario, esto lo actualiza y tus canciones se quedan.$\r$\nCierra tu DAW antes de seguir.$\r$\n$\r$\nHecho por foco.andrés, focoandres.cl"
 !define MUI_FINISHPAGE_RUN
 !define MUI_FINISHPAGE_RUN_FUNCTION Abrir
@@ -54,7 +54,7 @@ Section "-base"
   WriteUninstaller "$INSTDIR\Desinstalar.exe"
   WriteRegStr HKLM "${UK}" DisplayName "Acordario"
   WriteRegStr HKLM "${UK}" DisplayIcon "$INSTDIR\acordario.ico"
-  WriteRegStr HKLM "${UK}" DisplayVersion "1.7"
+  WriteRegStr HKLM "${UK}" DisplayVersion "1.8"
   WriteRegStr HKLM "${UK}" Publisher "foco.andrés"
   WriteRegStr HKLM "${UK}" UninstallString '"$INSTDIR\Desinstalar.exe"'
 SectionEnd
