@@ -54,6 +54,11 @@ Piano: Salamander Grand Piano, de Alexander Holm (CC BY 3.0). Guitarras y bajo: 
 
 Parte del catálogo de escalas viene de [MusicTheory](https://github.com/cemolcay/MusicTheory), de Cem Olcay (MIT). El capo, el espejo y los golpes repartidos están inspirados en [MusicTheoryJS](https://github.com/Zachacious/MusicTheoryJS), de Zach Moore (ISC). Los avisos completos están en [LICENCIAS.md](LICENCIAS.md).
 
+## Contribuyentes
+
+- **[foco.andrés](https://focoandres.cl)**: idea, dirección y decisiones de música y diseño.
+- **[Claude](https://claude.ai)**, de Anthropic: programación, diseño de pantallas y pruebas, a pedido de foco.andrés.
+
 ## Sobre los artistas que se nombran
 
 Acordario no incluye letras, melodías, grabaciones, tablaturas ni progresiones copiadas de canciones de otros. Trabaja con recursos de armonía de uso común. Los nombres de artistas pertenecen a sus dueños y aparecen solo para orientar por estilo ("si escuchas a..."). Ninguno patrocina, aprueba ni participa en Acordario. Si eres artista o lo representas y prefieres no aparecer, abre un aviso en Issues y se quita.

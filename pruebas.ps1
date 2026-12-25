@@ -23,7 +23,8 @@ function Probar($n, $t) {
   if (!$j.HasExited) { $j.Kill(); "$n no termino"; $script:mal = 1 }
   Get-Content "$n$t.txt" -Tail 30; "$n $t, salida $($j.ExitCode)"; if ($j.ExitCode) { $script:mal = 1 }
 }
-Probar 'Acordario' ''
+# varias veces seguidas: la ventana tiene que cargar siempre, no solo una
+$veces = 5; 1..$veces | ForEach-Object { Probar 'Acordario' "-$_" }
 Probar 'Acordario Ligero' '-sin-video'
 # el servidor no tiene tarjeta de video: Mesa hace OpenGL por software, solo para esta prueba
 try {
@@ -32,5 +33,5 @@ try {
 } catch { "no se pudo traer Mesa: $_"; $mesa = $false }
 if ($mesa) { Probar 'Acordario Ligero' '-con-video' }
 '=== ventana del plugin'
-Get-Content ventana.txt; if (!(Select-String -Path ventana.txt -Pattern 'notas al motor')) { 'la ventana no cargo'; $mal = 1 }
+Get-Content ventana.txt; $ok = @(Select-String -Path ventana.txt -Pattern 'notas al motor').Count; "ventana cargada $ok veces en $veces pruebas"; if ($ok -lt $veces -or (Select-String -Path ventana.txt -Pattern 'sin ventana')) { 'la ventana no cargo siempre'; $mal = 1 }
 "resultado $mal"; exit $mal

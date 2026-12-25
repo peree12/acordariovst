@@ -1,6 +1,7 @@
 Novedades de Acordario 1.8
 
 - Corregido: en los acordes largos, la figura tapaba el nombre.
+- Corregido: en un PC ocupado, el plugin podía avisar por error que faltaba WebView2 y quedarse detenido al abrir.
 
 Lo que trajo la 1.7:
 
